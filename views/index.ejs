@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — MonSite</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <main class="main-content">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="hero-tag">Bienvenue</span>
+        <h1 class="hero-title">Construisons quelque<br>chose d'extraordinaire</h1>
+        <p class="hero-sub">
+          Nous sommes une équipe passionnée, dédiée à créer des expériences
+          digitales qui marquent les esprits et propulsent votre activité.
+        </p>
+        <div class="hero-actions">
+          <a href="/services" class="btn btn-primary">Voir nos services</a>
+          <a href="/contact" class="btn btn-outline">Nous écrire</a>
+        </div>
+      </div>
+      <div class="hero-deco">
+        <div class="deco-circle deco-1"></div>
+        <div class="deco-circle deco-2"></div>
+        <div class="deco-circle deco-3"></div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <div class="feature-icon">🚀</div>
+        <h3>Performance</h3>
+        <p>Des solutions rapides et fiables, optimisées pour chaque contexte.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <h3>Design</h3>
+        <p>Des interfaces soignées qui reflètent votre identité de marque.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🔒</div>
+        <h3>Sécurité</h3>
+        <p>Vos données et celles de vos clients protégées en permanence.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 MonSite — Tous droits réservés</p>
+  </footer>
+
+</body>
+</html>

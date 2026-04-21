@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — MonSite</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <main class="main-content">
+    <section class="page-header">
+      <span class="hero-tag">Ce que nous faisons</span>
+      <h1>Nos Services</h1>
+      <p>Des solutions sur-mesure pour répondre à vos besoins digitaux.</p>
+    </section>
+
+    <section class="services-grid">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <h3>Développement Web</h3>
+        <p>
+          Création de sites vitrine, e-commerce et applications web modernes
+          avec les dernières technologies (Node.js, React, Next.js…).
+        </p>
+        <ul class="service-tags">
+          <li>Frontend</li><li>Backend</li><li>API REST</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <h3>Design UI/UX</h3>
+        <p>
+          Conception d'interfaces intuitives et esthétiques, centrées sur
+          l'expérience utilisateur et la conversion.
+        </p>
+        <ul class="service-tags">
+          <li>Figma</li><li>Prototypage</li><li>Tests utilisateurs</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <h3>Conseil & Stratégie</h3>
+        <p>
+          Accompagnement dans votre transformation digitale, audit de
+          performance et recommandations personnalisées.
+        </p>
+        <ul class="service-tags">
+          <li>Audit</li><li>SEO</li><li>Analytics</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <h3>Maintenance & Support</h3>
+        <p>
+          Suivi et mise à jour de vos projets existants, correction de bugs
+          et évolutions fonctionnelles continues.
+        </p>
+        <ul class="service-tags">
+          <li>24/7</li><li>Mises à jour</li><li>Monitoring</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <h2>Un projet en tête ?</h2>
+      <p>Parlez-nous de votre idée, nous vous répondrons rapidement.</p>
+      <a href="/contact" class="btn btn-primary">Prendre contact</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 MonSite — Tous droits réservés</p>
+  </footer>
+
+</body>
+</html>

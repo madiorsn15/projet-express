@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site fermé — MonSite</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="closed-body">
+
+  <div class="closed-container">
+    <div class="closed-icon">🔒</div>
+    <h1 class="closed-title">Site temporairement fermé</h1>
+    <p class="closed-message">
+      Nous sommes actuellement fermés. Vous pouvez nous retrouver
+      <strong>du lundi au vendredi, de 9h à 17h</strong>.
+    </p>
+
+    <div class="closed-time-card">
+      <div class="time-row">
+        <span class="time-label">Aujourd'hui</span>
+        <span class="time-value"><%= currentDay %></span>
+      </div>
+      <div class="time-row">
+        <span class="time-label">Heure actuelle</span>
+        <span class="time-value"><%= currentTime %></span>
+      </div>
+      <div class="time-row">
+        <span class="time-label">Horaires d'ouverture</span>
+        <span class="time-value">9h00 – 17h00</span>
+      </div>
+    </div>
+
+    <p class="closed-footer">À très bientôt ! 👋</p>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %> — MonSite</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <%- include('partials/navbar') %>
+
+  <main class="main-content">
+    <section class="page-header">
+      <span class="hero-tag">On vous écoute</span>
+      <h1>Nous Contacter</h1>
+      <p>Disponibles du lundi au vendredi, de 9h à 17h.</p>
+    </section>
+
+    <section class="contact-layout">
+      <!-- Formulaire de contact -->
+      <div class="contact-form-wrapper">
+        <form class="contact-form" action="#" method="POST">
+          <div class="form-group">
+            <label for="name">Votre nom</label>
+            <input type="text" id="name" name="name" placeholder="Jean Dupont" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Adresse email</label>
+            <input type="email" id="email" name="email" placeholder="jean@exemple.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Sujet</label>
+            <input type="text" id="subject" name="subject" placeholder="Votre demande en quelques mots" />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Décrivez votre projet ou votre question…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            Envoyer le message →
+          </button>
+        </form>
+      </div>
+
+      <!-- Informations de contact -->
+      <div class="contact-info">
+        <div class="info-block">
+          <div class="info-icon">📍</div>
+          <div>
+            <h4>Adresse</h4>
+            <p>12 rue de l'Innovation<br>75001 Paris, France</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">📧</div>
+          <div>
+            <h4>Email</h4>
+            <p>contact@monsite.fr</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">📞</div>
+          <div>
+            <h4>Téléphone</h4>
+            <p>+33 1 23 45 67 89</p>
+          </div>
+        </div>
+        <div class="info-block">
+          <div class="info-icon">🕐</div>
+          <div>
+            <h4>Horaires</h4>
+            <p>Lun–Ven : 9h00 – 17h00<br>Sam–Dim : Fermé</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© 2024 MonSite — Tous droits réservés</p>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,467 @@
+/* ============================================================
+   public/css/style.css — Feuille de style principale
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. VARIABLES CSS (couleurs, polices, espacements)
+      Modifier ici = changer tout le site d'un coup
+   ------------------------------------------------------------ */
+:root {
+  --color-bg:        #0d0f14;
+  --color-surface:   #161a24;
+  --color-border:    #252b3b;
+  --color-primary:   #4f8ef7;
+  --color-primary-h: #3a7de8;
+  --color-accent:    #f7c94f;
+  --color-text:      #e8ecf4;
+  --color-muted:     #8892a4;
+  --color-card:      #1c2130;
+
+  --font-heading: 'Georgia', 'Times New Roman', serif;
+  --font-body:    'Segoe UI', system-ui, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+
+/* ------------------------------------------------------------
+   2. RESET & BASE
+   ------------------------------------------------------------ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a { text-decoration: none; color: inherit; }
+ul { list-style: none; }
+img { max-width: 100%; display: block; }
+
+/* ------------------------------------------------------------
+   3. NAVBAR
+   ------------------------------------------------------------ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13,15,20,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.nav-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: var(--color-text);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  letter-spacing: 0.02em;
+}
+
+.logo-icon {
+  color: var(--color-primary);
+  font-size: 0.9rem;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.nav-links a {
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-links a:hover {
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+.nav-links a.active {
+  color: var(--color-primary);
+  background: rgba(79,142,247,0.12);
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   4. CONTENU PRINCIPAL
+   ------------------------------------------------------------ */
+.main-content {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 4rem 2rem 2rem;
+  width: 100%;
+}
+
+/* ------------------------------------------------------------
+   5. PAGE D'ACCUEIL — HERO
+   ------------------------------------------------------------ */
+.hero {
+  position: relative;
+  padding: 5rem 0 4rem;
+  overflow: hidden;
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 620px; }
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background: rgba(79,142,247,0.12);
+  border: 1px solid rgba(79,142,247,0.3);
+  padding: 0.25rem 0.75rem;
+  border-radius: 100px;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  line-height: 1.15;
+  color: var(--color-text);
+  margin-bottom: 1.25rem;
+}
+
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  max-width: 500px;
+  margin-bottom: 2.5rem;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Décorations circulaires en arrière-plan */
+.hero-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.15;
+}
+.deco-1 { width: 400px; height: 400px; background: var(--color-primary); right: -80px; top: -100px; }
+.deco-2 { width: 200px; height: 200px; background: var(--color-accent);   right: 200px; bottom: 0; }
+.deco-3 { width: 150px; height: 150px; background: #a87ef7;               right: 60px;  top: 60%;  }
+
+/* ------------------------------------------------------------
+   6. FEATURE CARDS (accueil)
+   ------------------------------------------------------------ */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.feature-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.feature-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-3px);
+}
+.feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+.feature-card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.feature-card p  { color: var(--color-muted); font-size: 0.92rem; }
+
+/* ------------------------------------------------------------
+   7. EN-TÊTE DE PAGE (services, contact)
+   ------------------------------------------------------------ */
+.page-header {
+  text-align: center;
+  padding: 3rem 0 3.5rem;
+}
+.page-header h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin: 0.75rem 0;
+}
+.page-header p { color: var(--color-muted); font-size: 1.05rem; }
+
+/* ------------------------------------------------------------
+   8. SERVICES GRID
+   ------------------------------------------------------------ */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.service-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.service-card:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-4px);
+}
+.service-num {
+  font-size: 2.5rem;
+  font-family: var(--font-heading);
+  font-weight: bold;
+  color: var(--color-border);
+  margin-bottom: 0.75rem;
+}
+.service-card h3 { font-size: 1.15rem; margin-bottom: 0.75rem; }
+.service-card p  { color: var(--color-muted); font-size: 0.92rem; margin-bottom: 1rem; }
+
+.service-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.service-tags li {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: rgba(79,142,247,0.1);
+  border: 1px solid rgba(79,142,247,0.25);
+  padding: 0.2rem 0.65rem;
+  border-radius: 100px;
+}
+
+/* CTA Section */
+.cta-section {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 3.5rem 2rem;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+.cta-section h2 { font-family: var(--font-heading); font-size: 2rem; margin-bottom: 0.75rem; }
+.cta-section p  { color: var(--color-muted); margin-bottom: 1.75rem; }
+
+/* ------------------------------------------------------------
+   9. CONTACT PAGE
+   ------------------------------------------------------------ */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 2rem;
+  align-items: start;
+}
+@media (max-width: 768px) {
+  .contact-layout { grid-template-columns: 1fr; }
+}
+
+/* Formulaire */
+.contact-form-wrapper {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+}
+
+.form-group { margin-bottom: 1.25rem; }
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 1rem;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  transition: border-color 0.2s;
+}
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+.form-group textarea { resize: vertical; min-height: 130px; }
+
+/* Infos de contact */
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.info-block {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+}
+.info-icon { font-size: 1.5rem; flex-shrink: 0; }
+.info-block h4 { font-size: 0.85rem; font-weight: 700; color: var(--color-muted); text-transform: uppercase; margin-bottom: 0.25rem; }
+.info-block p  { font-size: 0.9rem; color: var(--color-text); }
+
+/* ------------------------------------------------------------
+   10. BOUTONS
+   ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: 0 0 0 0 rgba(79,142,247,0);
+}
+.btn-primary:hover {
+  background: var(--color-primary-h);
+  box-shadow: 0 4px 16px rgba(79,142,247,0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+.btn-outline:hover { background: var(--color-surface); }
+
+.btn-full { width: 100%; justify-content: center; }
+
+/* ------------------------------------------------------------
+   11. FOOTER
+   ------------------------------------------------------------ */
+.footer {
+  text-align: center;
+  padding: 2.5rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--color-border);
+  margin-top: auto;
+}
+
+/* ------------------------------------------------------------
+   12. PAGE "SITE FERMÉ"
+   ------------------------------------------------------------ */
+.closed-body {
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.closed-container {
+  max-width: 480px;
+  width: 100%;
+  text-align: center;
+}
+
+.closed-icon {
+  font-size: 4rem;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+
+.closed-title {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.closed-message {
+  color: var(--color-muted);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.closed-time-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: left;
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.time-row:last-child { border-bottom: none; }
+.time-label { color: var(--color-muted); font-size: 0.85rem; }
+.time-value { font-weight: 600; font-size: 0.95rem; color: var(--color-accent); }
+
+.closed-footer {
+  color: var(--color-muted);
+  font-size: 1rem;
+}

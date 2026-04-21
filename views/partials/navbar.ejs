@@ -1,0 +1,31 @@
+<%#
+  views/partials/navbar.ejs
+  Partial réutilisé dans toutes les pages.
+  La variable "activePage" vient de chaque route
+  et permet de mettre le lien actif en surbrillance.
+%>
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-icon">◆</span>
+      MonSite
+    </a>
+    <ul class="nav-links">
+      <li>
+        <a href="/" class="<%= activePage === 'home' ? 'active' : '' %>">
+          Accueil
+        </a>
+      </li>
+      <li>
+        <a href="/services" class="<%= activePage === 'services' ? 'active' : '' %>">
+          Nos Services
+        </a>
+      </li>
+      <li>
+        <a href="/contact" class="<%= activePage === 'contact' ? 'active' : '' %>">
+          Nous Contacter
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
